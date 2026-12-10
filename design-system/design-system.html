@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tada design system</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+  body{ margin:0; background:var(--color-bg-app); color:var(--color-text-primary); font:400 var(--text-body-size)/var(--text-body-lh) var(--font-primary); }
+  .page{ max-width:880px; margin:0 auto; padding:40px 20px 80px; }
+  header{ margin-bottom:32px; }
+  header p{ color:var(--color-text-secondary); margin:6px 0 0; max-width:60ch; }
+  nav{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  nav a{ display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border-radius:var(--radius-pill); background:#fff; border:1px solid var(--color-border-default); color:var(--color-primary-text); font:600 var(--text-footnote-size)/1 var(--font-primary); text-decoration:none; }
+  section{ margin-top:40px; }
+  section > .text-label{ display:block; margin-bottom:12px; }
+  .grid{ display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); }
+  .panel{ background:#fff; border:1px solid var(--color-border-default); border-radius:var(--radius-card); padding:16px 20px; }
+  .sw{ border:1px solid var(--color-border-default); border-radius:var(--radius-card); overflow:hidden; background:#fff; }
+  .sw .chip{ height:64px; }
+  .sw .meta{ padding:10px 12px; }
+  .sw .name{ font:600 var(--text-footnote-size)/var(--text-footnote-lh) var(--font-primary); }
+  .sw .val{ font:400 var(--text-caption-size)/var(--text-caption-lh) ui-monospace, Menlo, monospace; color:var(--color-text-muted); }
+  .sw .use{ font:400 var(--text-caption-size)/var(--text-caption-lh) var(--font-primary); color:var(--color-text-secondary); margin-top:4px; }
+  .typerow{ display:grid; grid-template-columns:110px 1fr; gap:16px; align-items:baseline; padding:12px 0; border-top:1px solid var(--color-border-default); }
+  .typerow:first-child{ border-top:none; }
+  .typerow .spec{ font:400 var(--text-caption-size)/var(--text-caption-lh) ui-monospace, Menlo, monospace; color:var(--color-text-muted); }
+  .radii{ display:flex; flex-wrap:wrap; gap:16px; }
+  .radii div{ width:96px; height:72px; background:var(--color-primary-tint); border:1px solid var(--color-primary); display:grid; place-items:center; font:600 var(--text-footnote-size)/1 var(--font-primary); color:var(--color-primary-text); }
+  .row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .phone{ width:329px; max-width:100%; display:flex; flex-direction:column; gap:12px; }
+  .rules{ margin:0; padding-left:20px; color:var(--color-text-secondary); }
+  .rules li{ margin:6px 0; }
+  .demo-card{ background:#fff; border:1px solid var(--color-border-default); border-radius:var(--radius-card); padding:16px 20px; cursor:pointer; }
+  .two{ display:grid; gap:24px; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); align-items:start; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="text-label">Tada design system</div>
+    <h1 class="text-title-lg" style="margin:6px 0 0;">Foundations and components</h1>
+    <p>Every value on this page is read live from <code>colors_and_type.css</code>, so it always shows the current system. Tada is a mobile-only app: design for touch, never for hover.</p>
+    <nav aria-label="Sections">
+      <a href="#color">Color</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#buttons">Buttons</a><a href="#cards">Cards</a><a href="#motion">Touch and motion</a><a href="#content">Content</a>
+    </nav>
+  </header>
+
+  <section id="color">
+    <span class="text-label">Color</span>
+    <div class="grid" id="swatches"></div>
+    <p class="text-footnote" style="margin-top:12px;">Readable text is at least 4.5:1. White text only sits on primary fill. Data colors are never used for buttons or links. Celebration colors are only for Wrapped, confetti and achievements.</p>
+  </section>
+
+  <section id="type">
+    <span class="text-label">Type scale</span>
+    <div class="panel" id="types"></div>
+  </section>
+
+  <section id="shape">
+    <span class="text-label">Corner radii</span>
+    <div class="radii">
+      <div style="border-radius:var(--radius-chip)">8 chip</div>
+      <div style="border-radius:var(--radius-button)">12 button</div>
+      <div style="border-radius:var(--radius-card)">16 card</div>
+      <div style="border-radius:var(--radius-sheet)">24 sheet</div>
+      <div style="border-radius:var(--radius-pill)">pill</div>
+    </div>
+  </section>
+
+  <section id="buttons">
+    <span class="text-label">Buttons</span>
+    <div class="panel">
+      <div class="row">
+        <button class="btn btn--primary">Save entry</button>
+        <button class="btn btn--ai">Chat with mentor</button>
+        <button class="btn btn--secondary">Reflect in journal</button>
+        <button class="btn btn--text">See all</button>
+      </div>
+      <div class="phone" style="margin-top:16px;"><button class="btn btn--primary btn--lg">Save my plan</button></div>
+      <p class="text-footnote" style="margin:12px 0 0;">44px tall in cards, 52px (<code>.btn--lg</code>) for the main action at the bottom of a screen. One Primary per screen. Labels never wrap.</p>
+    </div>
+  </section>
+
+  <section id="cards">
+    <span class="text-label">Cards</span>
+    <p class="text-footnote" style="margin:0 0 12px;">Cards are white by default. Only three surfaces may be colored: the Momentum hero (blue), AI cards (gold) and celebration cards (at most one per screen).</p>
+    <div class="two">
+      <div class="phone">
+        <div class="demo-card press-tint">
+          <div class="text-card-title clamp-2">Quarterly cross-functional analytics platform migration</div>
+          <div class="text-footnote">Data analyst · Due Dec 15</div>
+        </div>
+        <div class="nudge-card" style="margin:0;">
+          <div class="nudge-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Mentor nudge</div>
+          <div class="nudge-title">Nervous about negotiating your promotion?</div>
+          <div class="nudge-body">Let’s build the case to help you feel 100% prepared and confident for the call with your manager.</div>
+          <div class="nudge-actions"><button class="nudge-btn nudge-btn--ghost">Reflect in journal</button><button class="nudge-btn nudge-btn--solid">Chat with mentor</button></div>
+        </div>
+        <div class="empty-state"><span>No projects yet. Track what you’re working on.</span><button class="btn btn--secondary">Add a project</button></div>
+      </div>
+      <div class="phone">
+        <div class="recap-card" role="button" tabindex="0" aria-label="Open your November career recap">
+          <div class="recap-confetti" aria-hidden="true"></div>
+          <div class="recap-eyebrow">Monthly recap</div>
+          <div class="recap-title">Your <em>November</em> career recap is ready</div>
+          <div class="recap-body">Let’s celebrate all your wins, impact, and goals this month.</div>
+          <span class="recap-btn">Open recap →</span>
+        </div>
+        <button class="btn btn--text" id="replay" style="align-self:flex-start;">Replay confetti</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="motion">
+    <span class="text-label">Touch and motion</span>
+    <div class="panel">
+      <div class="row" style="margin-bottom:12px;">
+        <button class="btn btn--secondary press-scale">Press: scale</button>
+        <div class="demo-card press-tint" style="padding:12px 16px;">Press: tint (cards)</div>
+        <button class="btn btn--text">Press: dim (links)</button>
+      </div>
+      <ul class="rules">
+        <li>Every tap target is at least 44×44pt. Small icons get an invisible hit area (<code>.tap-target</code>).</li>
+        <li>No hover styles. A 2px blue focus ring shows only for keyboard and switch control.</li>
+        <li>Curves: <code>--ease-out</code> for feedback, <code>--ease-drawer</code> for screens and sheets. Speeds 160 / 200 / 300ms.</li>
+        <li>Screens push in from the right and swipe back from the left edge. Sheets rise from the bottom and drag down to close. Tab switches are instant.</li>
+        <li>Celebrations play once or twice, then rest. Under Reduce Motion, movement becomes a fade.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="content">
+    <span class="text-label">Content and edge cases</span>
+    <div class="panel">
+      <ul class="rules">
+        <li>Empty states: one line saying what goes here, plus one button that creates the first item.</li>
+        <li>Counts use correct plurals: “1 entry”, “2 entries”.</li>
+        <li>Long names and roles clamp to 2 lines (<code>.clamp-2</code>). Long emails and usernames wrap (<code>.wrap-anywhere</code>).</li>
+        <li>Comparison stats never show 0%. If there’s nothing to compare, show a different stat.</li>
+        <li>Labels and card eyebrows are ALL CAPS at 11px or more. Headings and buttons are sentence case.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+  /* Color swatches: read each token's live value from the CSS file. */
+  var SWATCHES = [
+    ['--color-primary', 'Links, selected states, tab bar'],
+    ['--color-primary-fill', 'Filled buttons (white text)'],
+    ['--color-primary-tint', 'Selected backgrounds'],
+    ['--color-data', 'Progress, charts'],
+    ['--color-data-tint', 'Data icon tiles'],
+    ['--accent-700', 'AI labels and icons'],
+    ['--accent-600', 'AI gold'],
+    ['--color-bg-story', 'Monthly recap card'],
+    ['--celebrate-purple', 'Celebration'],
+    ['--celebrate-orange', 'Celebration'],
+    ['--celebrate-teal', 'Celebration'],
+    ['--celebrate-yellow', 'Celebration'],
+    ['--color-text-primary', 'Body text'],
+    ['--color-text-secondary', 'Secondary text'],
+    ['--color-text-muted', 'Metadata (lightest text)'],
+    ['--color-border-default', 'Card borders'],
+    ['--color-bg-app', 'App background']
+  ];
+  var root = getComputedStyle(document.documentElement);
+  document.getElementById('swatches').innerHTML = SWATCHES.map(function(s){
+    var v = root.getPropertyValue(s[0]).trim();
+    return '<div class="sw"><div class="chip" style="background:var(' + s[0] + ')"></div><div class="meta"><div class="name">' + s[0] + '</div><div class="val">' + v + '</div><div class="use">' + s[1] + '</div></div></div>';
+  }).join('');
+
+  /* Type scale rows. */
+  var TYPES = [
+    ['text-display', 'Display 34', 'You wrapped Project #1!'],
+    ['text-title-lg', 'Large title 28', 'Here’s your career story'],
+    ['text-title', 'Title 22', 'Settings'],
+    ['text-headline', 'Headline 17', 'Your November career recap'],
+    ['text-card-title', 'Card title 15', 'Get promoted to senior level'],
+    ['text-body', 'Body 15', 'Log one win a week and Tada drafts your promotion case.'],
+    ['text-footnote', 'Footnote 13', 'Last updated 3 days ago'],
+    ['text-caption', 'Caption 11', 'Due Dec 15'],
+    ['text-label', 'Label 11 caps', 'Up next']
+  ];
+  document.getElementById('types').innerHTML = TYPES.map(function(t){
+    return '<div class="typerow"><div class="spec">' + t[1] + '</div><div class="' + t[0] + '">' + t[2] + '</div></div>';
+  }).join('');
+
+  /* Recap confetti (same behavior as recap-card-preview.html). */
+  var COLORS = ['var(--celebrate-yellow)', 'var(--celebrate-purple)', 'var(--celebrate-teal)', 'var(--celebrate-orange)', 'var(--color-primary)'];
+  var REST = [[16,'t',10],[38,'t',22],[62,'t',8],[88,'t',20],[112,'t',10],[140,'t',24],[164,'t',12],
+              [18,'b',16],[44,'b',34],[70,'b',12],[96,'b',30],[124,'b',18],[150,'b',36]];
+  var layer = document.querySelector('.recap-confetti');
+  function confetti(){
+    layer.classList.remove('rest');
+    var html = '';
+    for(var i = 0; i < 24; i++){
+      var x = (3 + (i * 41) % 94), d = ((i * 0.13) % 1.6).toFixed(2), rot = (i % 2 ? -1 : 1) * (200 + (i * 37) % 160), sway = ((i % 5) - 2) * 9;
+      var r = REST[i], pos = r ? '--rx:' + r[0] + 'px;' + (r[1] === 't' ? '--ry:' : '--rb:') + r[2] + 'px;' : '--rx:0px;--ry:0px;';
+      html += '<i' + (r ? '' : ' class="x"') + ' style="--x:' + x + '%;--d:' + d + 's;--r:' + rot + 'deg;--sway:' + sway + 'px;' + pos + 'background:' + COLORS[i % COLORS.length] + ';"></i>';
+    }
+    layer.innerHTML = html;
+    clearTimeout(confetti.t); confetti.t = setTimeout(function(){ layer.classList.add('rest'); }, 8000);
+  }
+  confetti();
+  document.getElementById('replay').addEventListener('click', confetti);
+</script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+/* ============================================================
+   TADA DESIGN SYSTEM — Colors & Typography
+   Source: Claude Code Design Systems Test.fig
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ──────────────────────────────────────────────────────────
+   FONT NOTE: SF Pro is Apple's system font and cannot be
+   loaded from Google Fonts. On Apple devices it is used
+   automatically via --font-display (-apple-system first).
+   Elsewhere it falls back to Inter.
+   ────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Brand Colors ── */
+  /* Action blue: two jobs. White text only ever sits on --color-primary-fill. */
+  --color-primary:              #2196F3;   /* Links, selected tabs and pills, tab bar, toggles, focus of attention */
+  --color-primary-pressed:      #1E88E5;   /* Pressed state of --color-primary elements */
+  --color-primary-fill:         #1976D2;   /* Filled buttons and chips with white text (4.6:1) */
+  --color-primary-fill-pressed: #1565C0;   /* Pressed state of filled buttons */
+  --color-primary-text:         #1976D2;   /* Small blue text such as "See all" (4.6:1 on white) */
+  --color-primary-tint:         #E3F2FD;   /* Selected-chip and highlight backgrounds */
+  --color-primary-light:    #EAF2FF;   /* Very light blue tint — card borders, fills */
+  --color-secondary-blue:   #0099FA;   /* Secondary blue — hero check-in card */
+  --color-accent-navy:      #0C3366;   /* Deep navy — deep accents */
+  --color-accent-yellow:    #FEBC2F;   /* Yellow — star ratings, streak badge */
+  --color-accent-teal:      #3AC0A0;   /* Teal — success/positive */
+  --color-accent-red:       #FF616D;   /* Red — negative mood, errors */
+  --color-accent-orange:    #F97316;   /* Orange — streak fire icon */
+
+  /* ── Celebration colors: reserved for Wrapped, confetti and achievements only ── */
+  --celebrate-purple:       #7C4DEB;  --celebrate-purple-tint:  #F3EEFF;
+  --celebrate-orange:       #D9620B;  --celebrate-orange-tint:  #FFF3E8;
+  --celebrate-teal:         #1F9E80;  --celebrate-teal-tint:    #E6FAF5;
+  --celebrate-yellow:       #FEBC2F;
+
+  /* ── Data colors: progress bars, project/goal icons, charts. Never used for buttons or links. ── */
+  --color-data:             #517BD3;
+  --color-data-strong:      #3B63BB;   /* Data text and chart emphasis */
+  --color-data-soft:        #658BD8;
+  --color-data-tint:        #EEF2FB;   /* Data icon tiles, chart backgrounds */
+
+  /* ── Neutral Scale ── */
+  --color-black:            #000000;
+  --color-gray-950:         #0F172A;   /* Near black */
+  --color-gray-900:         #1E293B;   /* Dark slate */
+  --color-gray-800:         #1F2024;   /* Text primary */
+  --color-gray-700:         #2F3036;   /* Dark text alt */
+  --color-gray-600:         #494850;   /* Text secondary */
+  --color-gray-500:         #71727A;   /* Text muted */
+  --color-gray-400:         #8F9098;   /* Disabled text, icons and borders only (3.2:1, not for readable text) */
+  --color-gray-350:         #C5C6CC;   /* Light labels */
+  --color-gray-300:         #D4D6DD;   /* Borders */
+  --color-gray-200:         #E8E9F1;   /* Default border */
+  --color-gray-100:         #F1F5F9;   /* Very light background */
+  --color-gray-50:          #F8F9FA;   /* App background */
+  --color-white:            #FFFFFF;
+
+  /* ── Semantic Colors ── */
+  --color-bg-app:           var(--color-gray-50);    /* Screen background */
+  --color-bg-surface:       var(--color-white);       /* Card / modal surface */
+  --color-bg-input:         var(--color-white);       /* Input field background */
+  --color-bg-muted:         #F8F9FE;                  /* Muted background (tag, badge) */
+  --color-border-default:   var(--color-gray-200);    /* Default border */
+  --color-border-light:     #EAF2FF;                  /* Blue-tinted card border */
+  --color-border-dashed:    #BFDBFE;                  /* Empty state dashed ring */
+
+  /* ── Text Semantic ── */
+  --color-text-primary:     var(--color-gray-800);
+  --color-text-secondary:   var(--color-gray-600);
+  --color-text-muted:       var(--color-gray-500);   /* Metadata, captions, dates (4.8:1). The lightest readable text. */
+  --color-text-disabled:    var(--color-gray-400);   /* Disabled controls only */
+  --color-text-placeholder: var(--color-gray-350);
+  --color-text-on-primary:  var(--color-white);      /* Only on --color-primary-fill */
+  --color-text-link:        var(--color-primary-text);
+
+  /* ── Contextual Background Tints ── */
+  --color-bg-insight:       #FFFBEB;   /* AI insight card — warm yellow tint */
+  --color-bg-insight-border:#FEF3C7;
+  --color-bg-recap:         rgba(233,249,237,0.5);   /* DEPRECATED: Monthly recap now uses the story-cover card below */
+  --color-bg-recap-border:  rgba(206,237,208,0.5);   /* DEPRECATED */
+  --color-bg-story:         #0C3366;                 /* Monthly recap story-cover card (= --color-accent-navy) */
+  --color-text-on-story:    #D6E2F5;                 /* Body text on the story cover (9.6:1) */
+  --color-bg-blue-subtle:   #EFF6FF;   /* Mood indicator background */
+
+  /* ── Mentor Nudge (AI prompt card) — amber accent ramp ── */
+  --accent-50:              #FFFDE7;   /* lightest amber tint */
+  --accent-600:             #E6A800;   /* solid button gradient start */
+  --accent-700:             #8A6100;   /* AI eyebrows, labels and icons (5.5:1; was #C28900) */
+  --accent-950:             #4D3500;   /* title + body text; text + icon on the solid gold button */
+  --border-accent:          #FFD42E;   /* ghost button border */
+  --ink-700:                #494A50;   /* ghost button text */
+  --nudge-border:           rgba(238,198,40,0.30);
+  --nudge-bg:               linear-gradient(88deg, rgba(255,240,154,0.50) 40%, rgba(255,239,206,0.50) 127%);
+  --nudge-btn-solid-bg:     linear-gradient(8deg, #E6A800 36%, #FFEDBB 115%);
+  --nudge-btn-ghost-bg:     #FFFFFB;
+  --radius-nudge:           var(--radius-card);   /* was 17px */
+
+  /* ── Colored-card rule: cards are white by default. Only three surfaces may be colored:
+        1. Momentum hero (blue tint)  2. AI cards (gold, Mentor nudge)
+        3. Celebration cards (Monthly recap story cover, celebration palette), at most one per screen. ── */
+
+  /* ── Contrast rule: readable text is at least 4.5:1 against its background. ── */
+
+  /* ── Motion ── */
+  --ease-out:    cubic-bezier(.23,1,.32,1);   /* UI feedback: presses, menus, toasts, fades */
+  --ease-drawer: cubic-bezier(.32,.72,0,1);   /* Screens and sheets moving in and out */
+  --dur-fast:    160ms;   /* press feedback, small state changes */
+  --dur:         200ms;   /* menus, toasts, fades */
+  --dur-slow:    300ms;   /* screen pushes, sheets */
+
+  /* ── Shadows ── */
+  /* Cards are white with a 1px --color-border-default border and NO shadow.
+     --shadow-card is only for floating layers: menus, sheets, toasts. */
+  --shadow-card:   0px 8px 32px 0px rgba(43,52,55,0.06);
+  --shadow-tight:  0px 1px 2px 0px rgba(0,0,0,0.05);
+  --shadow-inset:  inset 0px 2px 4px 1px rgba(0,0,0,0.05);
+
+  /* ── Border Radii: only 8 / 12 / 16 / 24 / pill ── */
+  --radius-chip:   8px;     /* Tags, small chips, badges */
+  --radius-button: 12px;    /* All buttons and inputs, any size */
+  --radius-card:   16px;    /* Cards, including the Mentor nudge card */
+  --radius-sheet:  24px;    /* Bottom sheets, hero cards (Momentum) */
+  --radius-pill:   9999px;  /* Filter chips, segmented pills */
+  /* Deprecated aliases, kept so older files don't break */
+  --radius-hero:      var(--radius-sheet);   /* was 48px */
+  --radius-inner:     var(--radius-sheet);   /* was 32px */
+  --radius-button-lg: var(--radius-button);  /* was 16px */
+  --radius-icon:      var(--radius-button);  /* was 16px */
+
+  /* ── Spacing Scale ── */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-7:   28px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-32:  128px;
+
+  /* ── Typography: Families ── */
+  /* SF Pro for titles, headings and big numbers; Inter for body, labels and buttons. */
+  --font-primary:  'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display:  -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', sans-serif;
+  --font-system:   var(--font-display);   /* alias */
+
+  /* ── Typography: Weights ── */
+  --fw-regular:    400;
+  --fw-medium:     500;
+  --fw-semibold:   600;
+  --fw-bold:       700;
+  --fw-extrabold:  800;
+  --fw-black:      900;
+
+  /* ── Typography: Type Scale ──
+     7 sizes only, in rem so text follows the phone's text-size setting (16px root).
+     Nothing below 11px. Inputs are 16px or more so iOS doesn't zoom. ── */
+  --text-caption-size:     0.6875rem;  --text-caption-lh:     1rem;       /* 11 / 16  captions, tags, all-caps labels */
+  --text-footnote-size:    0.8125rem;  --text-footnote-lh:    1.125rem;   /* 13 / 18  metadata, secondary text, buttons in cards */
+  --text-body-size:        0.9375rem;  --text-body-lh:        1.25rem;    /* 15 / 20  body; card titles (semibold) */
+  --text-headline-size:    1.0625rem;  --text-headline-lh:    1.375rem;   /* 17 / 22  emphasized headings, recap title */
+  --text-title-size:       1.375rem;   --text-title-lh:       1.75rem;    /* 22 / 28  screen titles */
+  --text-title-lg-size:    1.75rem;    --text-title-lg-lh:    2.125rem;   /* 28 / 34  onboarding headlines */
+  --text-display-size:     2.125rem;   --text-display-lh:     2.5625rem;  /* 34 / 41  Wrapped and hero numbers */
+  --text-label-ls:         0.05em;     /* all-caps labels only */
+}
+
+/* ── Semantic Type Classes ── */
+.text-display  { font:800 var(--text-display-size)/var(--text-display-lh) var(--font-display); letter-spacing:-0.02em; color:var(--color-text-primary); }
+.text-title-lg { font:700 var(--text-title-lg-size)/var(--text-title-lg-lh) var(--font-display); letter-spacing:-0.01em; color:var(--color-text-primary); }
+.text-title    { font:700 var(--text-title-size)/var(--text-title-lh) var(--font-display); color:var(--color-text-primary); }
+.text-headline { font:600 var(--text-headline-size)/var(--text-headline-lh) var(--font-display); color:var(--color-text-primary); }
+.text-card-title{ font:600 var(--text-body-size)/var(--text-body-lh) var(--font-display); color:var(--color-text-primary); }
+.text-body     { font:400 var(--text-body-size)/var(--text-body-lh) var(--font-primary); color:var(--color-text-primary); }
+.text-footnote { font:400 var(--text-footnote-size)/var(--text-footnote-lh) var(--font-primary); color:var(--color-text-secondary); }
+.text-caption  { font:400 var(--text-caption-size)/var(--text-caption-lh) var(--font-primary); color:var(--color-text-muted); }
+
+/* Labels are ALL CAPS at 11px minimum: section labels ("UP NEXT", "PROJECTS") and card eyebrows ("MENTOR NUDGE", "MONTHLY RECAP"). */
+.text-label    { font:700 var(--text-caption-size)/var(--text-caption-lh) var(--font-primary); letter-spacing:var(--text-label-ls); text-transform:uppercase; color:var(--color-text-muted); }
+
+/* Older class names, kept so existing files don't break. Each now uses the nearest new size. */
+.text-title-md { font:700 var(--text-headline-size)/var(--text-headline-lh) var(--font-display); color:var(--color-text-primary); }   /* was 16px */
+.text-heading  { font:600 var(--text-body-size)/var(--text-body-lh) var(--font-display); color:var(--color-text-secondary); }        /* was 14px */
+.text-body-lg  { font:400 var(--text-body-size)/var(--text-body-lh) var(--font-primary); color:var(--color-text-primary); }           /* was 14px */
+.text-body-md  { font:400 var(--text-footnote-size)/var(--text-footnote-lh) var(--font-primary); color:var(--color-text-secondary); } /* was 12px */
+.text-micro    { font:600 var(--text-caption-size)/var(--text-caption-lh) var(--font-primary); letter-spacing:0.08em; text-transform:uppercase; color:var(--color-text-muted); } /* was 8px, now 11px */
+
+/* ── Mentor Nudge card ──────────────────────────────────────
+   AI-mentor prompt card. Same structure is shared by the
+   Monthly recap card's layout. Inter everywhere except the
+   title, which uses SF Pro (--font-display).
+   ────────────────────────────────────────────────────────── */
+.nudge-card{padding:16px;border-radius:var(--radius-nudge);border:2px solid var(--nudge-border);background:var(--nudge-bg);box-shadow:none;margin:12px 0}
+.nudge-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-family:var(--font-primary);font-size:var(--text-caption-size);font-weight:700;letter-spacing:var(--text-label-ls);text-transform:uppercase;color:var(--accent-700)}
+.nudge-eyebrow svg{width:11px;height:11px;flex-shrink:0}
+.nudge-title{font-family:var(--font-display);font-size:var(--text-body-size);line-height:var(--text-body-lh);font-weight:800;color:var(--accent-950);margin-bottom:4px}
+.nudge-body{font-family:var(--font-primary);font-size:var(--text-footnote-size);line-height:var(--text-footnote-lh);font-weight:400;color:var(--accent-950)}
+.nudge-actions{display:flex;gap:10px;margin-top:12px}
+.nudge-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 12px;border-radius:var(--radius-button);font-family:var(--font-primary);font-size:var(--text-footnote-size);font-weight:600;text-align:center;white-space:nowrap;box-shadow:none;cursor:pointer}
+.nudge-btn--ghost{background:var(--nudge-btn-ghost-bg);border:1px solid var(--border-accent);color:var(--ink-700)}
+.nudge-btn--solid{background:var(--nudge-btn-solid-bg);border:none;color:var(--accent-950)}
+.nudge-btn--solid svg{width:13px;height:13px}
+
+/* ── Monthly recap card: "story cover" ──────────────────────
+   Deep navy card that previews the Wrapped story it opens.
+   Confetti falls when the card first comes into view, runs
+   two cycles, then rests as static confetti. Under reduced
+   motion it shows static confetti only.
+   ────────────────────────────────────────────────────────── */
+.recap-card{position:relative;overflow:hidden;padding:16px;border-radius:var(--radius-card);background:var(--color-bg-story);border:none;box-shadow:none;cursor:pointer}
+.recap-eyebrow{position:relative;display:flex;align-items:center;gap:6px;margin-bottom:6px;font-family:var(--font-primary);font-size:var(--text-caption-size);font-weight:700;letter-spacing:var(--text-label-ls);text-transform:uppercase;color:var(--celebrate-yellow)}
+.recap-title{position:relative;font-family:var(--font-display);font-size:var(--text-headline-size);font-weight:700;line-height:var(--text-headline-lh);color:var(--color-white);margin-bottom:4px}
+.recap-title em{font-style:normal;color:var(--celebrate-yellow)}
+.recap-body{position:relative;font-family:var(--font-primary);font-size:var(--text-footnote-size);line-height:var(--text-footnote-lh);color:var(--color-text-on-story)}
+.recap-btn{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:12px;height:44px;padding:0 16px;border:none;border-radius:var(--radius-button);background:var(--celebrate-yellow);color:#3A2600;font-family:var(--font-primary);font-size:var(--text-body-size);font-weight:600;white-space:nowrap}
+/* Confetti layer: ~24 pieces. Each <i> sets --x (start left %), --d (delay), --r (spin), --sway (drift)
+   and a celebration color. Resting spots (--rx from the right, plus --ry from the top or --rb from the bottom)
+   keep clear of the text: beside the eyebrow and beside the button. Pieces with class .x fade out at rest. */
+.recap-confetti{position:absolute;inset:0;pointer-events:none}
+.recap-confetti i{position:absolute;top:-14px;left:var(--x);width:6px;height:10px;border-radius:2px;opacity:0;animation:recapFall 3.2s cubic-bezier(.45,.05,.55,.95) var(--d) 2 both}
+.recap-confetti i:nth-child(3n){width:8px;height:5px}
+.recap-confetti i:nth-child(4n){width:6px;height:6px;border-radius:50%}
+@keyframes recapFall{
+  0%  {transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+  8%  {opacity:1}
+  50% {transform:translate3d(calc(var(--sway,12px) * -1),105px,0) rotate(calc(var(--r,240deg) / 2))}
+  85% {opacity:1}
+  100%{transform:translate3d(var(--sway,12px),210px,0) rotate(var(--r,240deg));opacity:0}
+}
+.recap-confetti.rest i{animation:none;opacity:.9;left:auto;right:var(--rx);top:var(--ry,auto);bottom:var(--rb,auto);transform:rotate(var(--r,30deg));transition:opacity .4s var(--ease-out,ease-out)}
+.recap-confetti.rest i.x{opacity:0}
+@media (prefers-reduced-motion: reduce){
+  .recap-confetti i{animation:none;opacity:.9;left:auto;right:var(--rx);top:var(--ry,auto);bottom:var(--rb,auto);transform:rotate(var(--r,30deg))}
+  .recap-confetti i.x{opacity:0}
+}
+
+/* ── Buttons ────────────────────────────────────────────────
+   Four types. 44px tall inside cards; add .btn--lg (52px) for
+   the main action at the bottom of a screen. 12px corners.
+   One Primary per screen. Labels always fit on one line.
+   ────────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:var(--radius-button);border:none;font:600 var(--text-footnote-size)/1 var(--font-primary);white-space:nowrap;cursor:pointer;transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.btn--lg{min-height:52px;width:100%;font-size:var(--text-body-size)}
+.btn--primary{background:var(--color-primary-fill);color:var(--color-text-on-primary)}
+.btn--primary:active{background:var(--color-primary-fill-pressed)}
+.btn--ai{background:var(--nudge-btn-solid-bg);color:var(--accent-950)}
+.btn--secondary{background:var(--color-white);border:1px solid var(--color-border-default);color:var(--color-primary-text)}
+.btn--text{background:none;min-height:auto;padding:0;color:var(--color-primary-text)}
+.btn:active{transform:scale(.97)}
+.btn--text:active{transform:none;opacity:.5}
+
+/* ── Touch, press feedback and focus ───────────────────────
+   Tada is mobile-only: no hover styles anywhere.
+   Every tap target is at least 44x44pt; small icons get an
+   invisible hit area with .tap-target.
+   ────────────────────────────────────────────────────────── */
+.tap-target{position:relative}
+.tap-target::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.press-scale{transition:transform var(--dur-fast) var(--ease-out)}   .press-scale:active{transform:scale(.97)}   /* buttons, chips, icons */
+.press-tint{transition:filter 120ms var(--ease-out)}                  .press-tint:active{filter:brightness(.95)}  /* cards and list rows */
+.press-dim{transition:opacity 120ms var(--ease-out)}                  .press-dim:active{opacity:.5}               /* text links */
+:focus-visible{outline:2px solid var(--color-primary-fill);outline-offset:2px}   /* keyboard and switch control only */
+input:focus-visible,textarea:focus-visible{outline:none}                         /* text fields show the caret instead */
+html{-webkit-tap-highlight-color:transparent}
+
+/* ── Motion patterns ───────────────────────────────────────
+   - Full screens push in from the right (--dur-slow, --ease-drawer)
+     and can be swiped back from the left edge.
+   - Sheets rise from the bottom and drag down to close. If the
+     sheet has unsaved input, ask before discarding.
+   - Tab switches are instant.
+   - Celebration animations (confetti, Wrapped) play once or
+     twice and then rest. Nothing decorative loops forever.
+   - Under Reduce Motion, movement becomes a fade and
+     decorative motion is removed.
+   ────────────────────────────────────────────────────────── */
+@keyframes pushIn  { from{transform:translateX(100%)} to{transform:none} }
+@keyframes sheetIn { from{transform:translateY(100%)} to{transform:none} }
+.anim-push-in { animation:pushIn  var(--dur-slow) var(--ease-drawer) both }
+.anim-sheet-in{ animation:sheetIn var(--dur-slow) var(--ease-drawer) both }
+@media (prefers-reduced-motion: reduce){
+  @keyframes pushIn  { from{opacity:0} to{opacity:1} }
+  @keyframes sheetIn { from{opacity:0} to{opacity:1} }
+  .press-scale:active,.btn:active{transform:none}
+}
+
+/* ── Content and edge cases ────────────────────────────────
+   1. Empty states: one line saying what goes here, plus one
+      Secondary button that creates the first item.
+      ("No projects yet. Track what you're working on." [Add a project])
+   2. Counts use correct plurals: "1 entry", "2 entries".
+   3. Long names and roles clamp to 2 lines with an ellipsis.
+   4. Long emails and usernames wrap instead of overflowing.
+   5. Comparison stats never show 0%: if there's nothing to
+      compare (e.g. no promotion yet), show a different stat.
+   6. Button labels always fit on one line.
+   ────────────────────────────────────────────────────────── */
+.clamp-2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.wrap-anywhere{overflow-wrap:anywhere;min-width:0}
+.empty-state{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 20px;background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-card);font:400 var(--text-footnote-size)/var(--text-footnote-lh) var(--font-primary);color:var(--color-text-muted)}

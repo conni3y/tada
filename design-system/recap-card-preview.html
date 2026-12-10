@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tada design system: Monthly recap card</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+  body{ margin:0; min-height:100vh; display:grid; place-items:center; background:var(--color-bg-app); font-family:var(--font-primary); }
+  .frame{ width:329px; display:flex; flex-direction:column; gap:12px; }
+  .note{ font-size:13px; color:var(--color-text-muted); }
+  .replay{ align-self:flex-start; height:44px; padding:0 16px; border-radius:var(--radius-button); border:1px solid var(--color-border-default); background:#fff; color:var(--color-primary-text); font:600 15px var(--font-primary); cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="note">Monthly recap card: story cover</div>
+
+  <div class="recap-card" role="button" tabindex="0" aria-label="Open your November career recap">
+    <div class="recap-confetti" aria-hidden="true"></div>
+    <div class="recap-eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.5-12L16 15.5 4 20z"/><path d="M14 4l1 2M20 10l-2 1M18 4l-1 3"/></svg>
+      Monthly recap
+    </div>
+    <div class="recap-title">Your <em>November</em> career recap is ready</div>
+    <div class="recap-body">Let’s celebrate all your wins, impact, and goals this month.</div>
+    <span class="recap-btn">Open recap
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </span>
+  </div>
+
+  <button class="replay" type="button" id="replay">Replay confetti</button>
+</div>
+<script>
+  /* Builds the confetti pieces: falling position, timing and resting spot for each. */
+  var COLORS = ['var(--celebrate-yellow)', 'var(--celebrate-purple)', 'var(--celebrate-teal)', 'var(--celebrate-orange)', 'var(--color-primary)'];
+  /* Resting spots: [right px, "t" top px or "b" bottom px]. Beside the eyebrow and beside the button. */
+  var REST = [[16,'t',10],[38,'t',22],[62,'t',8],[88,'t',20],[112,'t',10],[140,'t',24],[164,'t',12],
+              [18,'b',16],[44,'b',34],[70,'b',12],[96,'b',30],[124,'b',18],[150,'b',36]];
+  var COUNT = 24;
+  var layer = document.querySelector('.recap-confetti');
+  function build(){
+    layer.classList.remove('rest');
+    var html = '';
+    for(var i = 0; i < COUNT; i++){
+      var x = (3 + (i * 41) % 94), d = ((i * 0.13) % 1.6).toFixed(2), rot = (i % 2 ? -1 : 1) * (200 + (i * 37) % 160), sway = ((i % 5) - 2) * 9;
+      var r = REST[i], pos = r ? '--rx:' + r[0] + 'px;' + (r[1] === 't' ? '--ry:' : '--rb:') + r[2] + 'px;' : '--rx:0px;--ry:0px;';
+      html += '<i' + (r ? '' : ' class="x"') + ' style="--x:' + x + '%;--d:' + d + 's;--r:' + rot + 'deg;--sway:' + sway + 'px;' + pos + 'background:' + COLORS[i % COLORS.length] + ';"></i>';
+    }
+    layer.innerHTML = html;
+    var slowest = 3.2 * 2 + 1.6;
+    clearTimeout(build.t); build.t = setTimeout(function(){ layer.classList.add('rest'); }, slowest * 1000);
+  }
+  build();
+  document.getElementById('replay').addEventListener('click', build);
+</script>
+</body>
+</html>
